@@ -195,7 +195,12 @@ Response Session::makeRequest() {
 inline
 std::string Session::easyEscape(const std::string& text) {
     char *encoded_output = curl_easy_escape(curl_, text.c_str(), static_cast<int>(text.length()));
-    return std::string{encoded_output};
+    if (encoded_output == nullptr) {
+        return std::string{};
+    }
+    std::string escaped{encoded_output};
+    curl_free(encoded_output);
+    return escaped;
 }
 
 // forward declaration for category structures
